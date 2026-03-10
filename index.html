@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Mobile • ईद स्पेशल</title>
+    <!-- प्रोफेशनल फॉन्ट : Inter & Kufam (आकर्षक अरबी/ईद फील) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,800;14..32,900&family=Kufam:wght@600;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b3327 0%, #1a5e46 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        /* ===== एड कंटेनर – नई एड स्क्रिप्ट के लिए जगह ===== */
+        .ad-container {
+            max-width: 728px;
+            width: 100%;
+            margin-bottom: 24px;
+            background: #ffffffd9;
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 12px;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5), 0 0 0 1px #f5d88b inset;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90px; /* ऊंचाई स्क्रिप्ट के अनुसार adjust होगी */
+        }
+
+        /* ===== मुख्य कार्ड – प्रोफेशनल रीफाइन ===== */
+        .offer-card {
+            max-width: 460px;
+            width: 100%;
+            background: #fefcf2;
+            border-radius: 44px 44px 44px 44px;
+            box-shadow: 0 30px 45px -15px #000000b3,
+                        0 0 0 2px #f5d742,
+                        0 0 0 6px #1f4b37;
+            transition: transform 0.2s ease;
+        }
+
+        .offer-card:hover {
+            transform: scale(1.01);
+        }
+
+        /* ईद हेडर – प्रीमियम गोल्ड ग्रेडिएंट */
+        .eid-badge {
+            background: linear-gradient(165deg, #b78727, #e9b13b, #d4941f);
+            color: #1d2f1f;
+            text-align: center;
+            padding: 22px 16px;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            font-family: 'Kufam', 'Inter', cursive;
+            text-shadow: 2px 2px 0 #ffd78b, 4px 4px 0 #9e691b;
+            border-bottom: 4px solid #ffcd7e;
+            border-top-left-radius: 44px;
+            border-top-right-radius: 44px;
+            word-spacing: 8px;
+        }
+
+        /* गेस्ट चिप – क्लीनर */
+        .guest-chip {
+            background: #1e5940;
+            color: #fcf0cf;
+            padding: 12px 20px;
+            font-size: 18px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border-bottom: 2px dashed #eabd63;
+        }
+
+        .sender-name {
+            background: #eeb73f;
+            color: #1f402a;
+            padding: 6px 28px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 22px;
+            border: 2px solid white;
+            box-shadow: 0 4px 0 #8e601d;
+        }
+
+        /* कंटेंट पैडिंग */
+        .content {
+            padding: 30px 24px 32px;
+        }
+
+        /* नाम एरिया – फ्लेक्स, प्रोफेशनल */
+        .name-input-area {
+            background: #f5ebd1;
+            border-radius: 80px;
+            padding: 12px 18px;
+            margin-bottom: 28px;
+            border: 2px solid #b38937;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            box-shadow: 0 6px 0 #82662e;
+        }
+
+        .name-input-area label {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1b5937;
+            background: #ffeec2;
+            padding: 6px 18px;
+            border-radius: 40px;
+        }
+
+        .name-input-area input {
+            flex: 2;
+            min-width: 170px;
+            padding: 14px 20px;
+            border-radius: 50px;
+            border: 2px solid #7b6331;
+            font-size: 18px;
+            font-weight: 600;
+            background: white;
+            outline: none;
+            color: #1d402b;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .apply-name-btn {
+            background: #226644;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #123d23;
+            border: 1px solid #ffdb8e;
+            transition: 0.07s linear;
+        }
+
+        .apply-name-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #123d23;
+        }
+
+        /* ऑफर बैज – मजबूत और प्रो */
+        .offer-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .main-offer-badge {
+            background: #cd2b3e;
+            color: white;
+            font-size: 42px;
+            font-weight: 900;
+            padding: 12px 30px;
+            border-radius: 100px;
+            display: inline-block;
+            box-shadow: 0 10px 0 #7f1a27, 0 15px 25px rgba(185, 60, 60, 0.3);
+            border: 3px solid #ffbe7a;
+            letter-spacing: 1.5px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .offer-sub {
+            font-size: 22px;
+            font-weight: 700;
+            color: #8e4d21;
+            background: #ffefc0;
+            padding: 8px 25px;
+            border-radius: 40px;
+            border: 2px solid #b87c30;
+        }
+
+        .price-glow {
+            background: #fad98b;
+            border-radius: 100px;
+            padding: 18px 25px;
+            margin: 22px 0;
+            text-align: center;
+            border: 2px solid #996f2a;
+            box-shadow: 0 8px 0 #785d27, inset 0 -2px 10px #ffffdd;
+            font-size: 30px;
+            font-weight: 800;
+            color: #2c1f0a;
+        }
+
+        .price-glow strong {
+            font-size: 68px;
+            color: #b61f2a;
+            margin: 0 10px;
+            text-shadow: 0 4px 0 #62000b;
+            display: inline-block;
+        }
+
+        /* ब्रांड पवेलियन – प्रोफेशनल कार्ड */
+        .brand-pavilion {
+            background: #ddf0e6;
+            border-radius: 36px;
+            padding: 24px 16px;
+            border: 1px solid #c0a159;
+            box-shadow: inset 0 3px 10px #c7decb, 0 8px 0 #5d4623;
+            margin: 28px 0 22px;
+        }
+
+        .brand-pavilion p {
+            font-size: 24px;
+            font-weight: 800;
+            color: #154830;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .brand-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 14px;
+            margin-bottom: 16px;
+        }
+
+        .brand-chip {
+            background: #1b4e39;
+            color: #fff6d3;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 600;
+            border: 2px solid #f3cd74;
+            box-shadow: 0 4px 0 #0a2b1b;
+        }
+
+        .guarantee-tag {
+            margin: 16px auto 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: #a33621;
+            background: #ffdbb0;
+            padding: 10px 18px;
+            border-radius: 60px;
+            display: inline-block;
+            border: 2px solid #b7712a;
+        }
+
+        /* डिटेल सेक्शन – क्लीन आइकॉन */
+        .hello-details {
+            background: #f7ead2;
+            border-radius: 36px;
+            padding: 20px 20px;
+            border: 3px solid #ad873d;
+            box-shadow: 0 8px 0 #72592b, inset 0 0 0 3px #fffbe6;
+            margin: 24px 0 20px;
+        }
+
+        .detail-line {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 19px;
+            margin: 14px 0;
+            font-weight: 600;
+            color: #154028;
+            background: #fffef0;
+            padding: 8px 16px;
+            border-radius: 60px;
+            border: 1px solid #cb9d49;
+        }
+
+        .detail-line .big-emoji {
+            font-size: 32px;
+            min-width: 48px;
+            text-align: center;
+        }
+
+        .shop-name-highlight {
+            background: #a53636;
+            color: white;
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-size: 26px;
+            font-weight: 800;
+            border: 2px solid #ffbe5c;
+            letter-spacing: 1px;
+        }
+
+        .eid-greeting-box {
+            background: #e2b144;
+            color: #282300;
+            font-size: 36px;
+            font-weight: 900;
+            text-align: center;
+            padding: 14px 10px;
+            border-radius: 60px;
+            margin: 26px 0 20px;
+            border: 3px solid #fff2aa;
+            box-shadow: inset 0 -6px 0 #a77b29, 0 8px 0 #6c4f20;
+            font-family: 'Kufam', sans-serif;
+        }
+
+        /* बटन एरिया – प्रोफेशनल डुअल */
+        .action-row {
+            display: flex;
+            gap: 18px;
+            margin: 25px 0 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1 1 160px;
+            padding: 18px 8px;
+            border: none;
+            border-radius: 60px;
+            font-size: 22px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            border: 2px solid white;
+            transition: 0.06s linear;
+        }
+
+        .btn-whatsapp {
+            background: #1fbf64;
+            color: white;
+            box-shadow: 0 8px 0 #128051;
+        }
+
+        .btn-whatsapp:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #128051;
+        }
+
+        .btn-copy {
+            background: #2d6e50;
+            color: white;
+            box-shadow: 0 8px 0 #15432f;
+        }
+
+        .btn-copy:active {
+            transform: translateY(6px);
+            box-shadow: 0 2px 0 #15432f;
+        }
+
+        .copy-feedback {
+            text-align: center;
+            min-height: 38px;
+            font-size: 19px;
+            font-weight: 600;
+            color: #2b6e3f;
+            background: #e2ffd9;
+            padding: 8px 12px;
+            border-radius: 50px;
+            margin-top: 12px;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 17px;
+            color: #7b6238;
+            border-top: 2px dashed #c7a456;
+            padding-top: 18px;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- प्रोफेशनल एड स्लॉट – आपकी दी हुई स्क्रिप्ट यहाँ डाली गयी है -->
+    <div class="ad-container">
+        <script>
+            atOptions = {
+                'key' : '233719499f217c8b60addb520111d2f8',
+                'format' : 'iframe',
+                'height' : 60,
+                'width' : 468,
+                'params' : {}
+            };
+        </script>
+        <script src="https://www.highperformanceformat.com/233719499f217c8b60addb520111d2f8/invoke.js"></script>
+    </div>
+
+    <div class="offer-card">
+        <div class="eid-badge">
+            🌙✨ ईद मुबारक ✨🌙
+        </div>
+
+        <!-- डायनामिक नाम क्षेत्र -->
+        <div class="guest-chip">
+            <span>👤</span>
+            <span class="sender-name" id="dynamicSenderName">Rahul</span>
+            <span>का तोहफा</span>
+        </div>
+
+        <div class="content">
+            <!-- इनपुट फील्ड प्रोफेशनल -->
+            <div class="name-input-area">
+                <label>🙋 अपना नाम</label>
+                <input type="text" id="senderNameInput" placeholder="Rahul, Priya ..." value="Rahul">
+                <button class="apply-name-btn" id="applyNameBtn">✅ बदलें</button>
+            </div>
+
+            <div class="offer-title">
+                <div class="main-offer-badge">🚀 ₹799 डाउन</div>
+                <div class="offer-sub">पाएं नया मोबाइल</div>
+            </div>
+
+            <div class="price-glow">
+                💥 <strong>₹799</strong> डाउन 💥
+            </div>
+
+            <!-- ब्रांड शोकेस -->
+            <div class="brand-pavilion">
+                <p>📱 टॉप ब्रांड्स</p>
+                <div class="brand-grid">
+                    <span class="brand-chip">Vivo</span>
+                    <span class="brand-chip">Oppo</span>
+                    <span class="brand-chip">Samsung</span>
+                    <span class="brand-chip">Apple</span>
+                    <span class="brand-chip">MI</span>
+                    <span class="brand-chip">Realme</span>
+                    <span class="brand-chip">Honor</span>
+                    <span class="brand-chip">OnePlus</span>
+                </div>
+                <div class="guarantee-tag">
+                    ⭐ बेस्ट प्राइस + ईद गिफ्ट ⭐
+                </div>
+            </div>
+
+            <!-- दुकान की डिटेल -->
+            <div class="hello-details">
+                <div class="detail-line">
+                    <span class="big-emoji">🏬</span>
+                    <span class="shop-name-highlight">HELLO MOBILE</span>
+                </div>
+                <div class="detail-line">
+                    <span class="big-emoji">📍</span>
+                    <span><strong>पता:</strong> ख्वाजा गरीब, नमाज रोड</span>
+                </div>
+                <div class="detail-line">
+                    <span class="big-emoji">📞</span>
+                    <span><strong>कॉल:</strong> 6200890619</span>
+                </div>
+                <div class="detail-line">
+                    <span class="big-emoji">⏳</span>
+                    <span><strong>ईद टाइम:</strong> सुबह 10 – रात 10</span>
+                </div>
+            </div>
+
+            <div class="eid-greeting-box">
+                ✨ ईद मुबारक! ✨
+            </div>
+
+            <!-- दो बटन : व्हाट्सएप और कॉपी (सिर्फ लिंक) -->
+            <div class="action-row">
+                <button class="btn btn-whatsapp" id="whatsappShareBtn">
+                    <span>📲</span> WhatsApp
+                </button>
+                <button class="btn btn-copy" id="copyTextBtn">
+                    <span>📋</span> कॉपी लिंक
+                </button>
+            </div>
+
+            <!-- फीडबैक मैसेज -->
+            <div id="copySuccessMessage" class="copy-feedback"></div>
+
+            <div class="footer-note">
+                *ईद स्पेशल ऑफर • सीमित समय 🌙
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // प्रोफेशनल नाम अपडेट
+            const senderSpan = document.getElementById('dynamicSenderName');
+            const nameInput = document.getElementById('senderNameInput');
+            const applyBtn = document.getElementById('applyNameBtn');
+            const feedbackDiv = document.getElementById('copySuccessMessage');
+
+            let currentName = "Rahul";
+
+            function updateName(name) {
+                const trimmed = name.trim();
+                if (trimmed !== '') {
+                    currentName = trimmed;
+                    senderSpan.innerText = currentName;
+                } else {
+                    currentName = "गेस्ट";
+                    senderSpan.innerText = "गेस्ट";
+                }
+            }
+
+            applyBtn.addEventListener('click', () => updateName(nameInput.value));
+            nameInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') updateName(nameInput.value);
+            });
+
+            // लिंक (वर्तमान URL)
+            const CURRENT_LINK = window.location.href;
+
+            // व्हाट्सएप शेयर – सिर्फ लिंक
+            document.getElementById('whatsappShareBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(CURRENT_LINK)}`;
+                window.open(whatsappUrl, '_blank');
+                feedbackDiv.innerHTML = '📤 व्हाट्सएप खुल रहा है...';
+                setTimeout(() => feedbackDiv.innerHTML = '', 1800);
+            });
+
+            // कॉपी फंक्शन – सिर्फ लिंक
+            function copyLinkToClipboard() {
+                const link = CURRENT_LINK;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(link).then(() => {
+                        feedbackDiv.innerHTML = '✅ लिंक कॉपी हो गया!';
+                        setTimeout(() => feedbackDiv.innerHTML = '', 2000);
+                    }).catch(() => fallbackCopy(link));
+                } else {
+                    fallbackCopy(link);
+                }
+            }
+
+            function fallbackCopy(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    ta.style.left = '-1000px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    const success = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    if (success) {
+                        feedbackDiv.innerHTML = '✅ लिंक कॉपी हुआ!';
+                    } else {
+                        feedbackDiv.innerHTML = '❌ कॉपी नहीं हुआ';
+                    }
+                } catch (e) {
+                    feedbackDiv.innerHTML = '❌ कॉपी फेल';
+                }
+                setTimeout(() => feedbackDiv.innerHTML = '', 2200);
+            }
+
+            document.getElementById('copyTextBtn').addEventListener('click', () => {
+                copyLinkToClipboard();
+            });
+
+            // एड स्क्रिप्ट रिलायबल रहे – कोई बदलाव नहीं
+        })();
+    </script>
+
+    <!-- ध्यान दें : आपके द्वारा दी गई दूसरी एड स्क्रिप्ट (invoke.js) पहले से ही ad-container में मौजूद है -->
+</body>
+</html>
